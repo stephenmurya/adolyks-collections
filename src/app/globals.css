@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --color-plum: #301934;
+  --color-sapphire: #0F52BA;
+  --color-rose-gold: #B76E79;
+  --color-off-white: #F8F9FA;
+  --color-ad-dark: #121212;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #121212;
+  --plum: #301934;
+  --sapphire: #0F52BA;
+  --rose-gold: #B76E79;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+}
+
+.split-hero-gradient {
+  background: linear-gradient(to right, rgba(48, 25, 52, 0.95), rgba(48, 25, 52, 0.8)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop');
+}
+
+.salon-hero-gradient {
+  background: linear-gradient(to right, rgba(15, 82, 186, 0.95), rgba(15, 82, 186, 0.8)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2074&auto=format&fit=crop');
+}
+
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-auto-rows: 200px;
+  gap: 1.5rem;
+}
+
+.masonry-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.masonry-item:nth-child(4n+1) { grid-row: span 2; }
+.masonry-item:nth-child(4n+2) { grid-row: span 1; }
+.masonry-item:nth-child(4n+3) { grid-row: span 2; }
